@@ -49,18 +49,25 @@
       } catch {}
     }
   }
+  // Block the final Webvisor flush before destruct, pagehide or unload.
+  // This policy lasts only for the departing document.
+  function stopAnalytics() {
+    const policy = document.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = "connect-src 'none'; img-src 'self' data:; frame-src 'none'; script-src 'none'; worker-src 'none'; form-action 'none'";
+    document.head.appendChild(policy);
+    active = false;
+    window['disableYaCounter'+id] = true;
+    try { window.ym(id, 'destruct'); } catch {}
+    clean();
+    location.reload();
+  }
   function sync() {
     const pref = read();
     const yes = pref?.choice === 'yes';
     window['disableYaCounter'+id] = !yes;
     clearTimeout(expiry);
-    if (!yes && active) {
-      active = false;
-      try { window.ym(id, 'destruct'); } catch {}
-      clean();
-      location.reload();
-      return;
-    }
+    if (!yes && active) return stopAnalytics();
     if (!yes && live) clean();
     banner.hidden = !!pref;
     revoke.hidden = !yes;
@@ -81,7 +88,7 @@
     } catch {
       try { localStorage.removeItem(key); } catch {}
       window['disableYaCounter'+id] = true;
-      if (active) { try { window.ym(id,'destruct'); } catch {} clean(); location.reload(); return; }
+      if (active) return stopAnalytics();
       banner.hidden = true;
       settings.textContent = de ? 'Cookies · Analyse aus' : 'Cookies · аналитика выключена';
       return;
@@ -106,8 +113,15 @@
     banner.hidden = false;
     if (!banner.hidden) banner.querySelector('a').focus({preventScroll:true});
   };
-  revoke.onclick = () => choose('no');
-  banner.querySelectorAll('[data-choice]').forEach(b => b.onclick = e => { if (e.isTrusted || b.dataset.choice === 'no') choose(b.dataset.choice); });
+  // Register before the counter to handle mouse, touch and keyboard activation.
+  window.addEventListener('click', event => {
+    const target = event.target;
+    if (target !== revoke && target !== banner.querySelector('[data-choice="no"]')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    choose('no');
+  }, true);
+  banner.querySelector('[data-choice="yes"]').onclick = e => { if (e.isTrusted) choose('yes'); };
   window.addEventListener('storage', e => { if (e.key === key || !e.key) sync(); });
   window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
   sync();
