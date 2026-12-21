@@ -1,0 +1,27 @@
+#booking .contact{flex-direction:column;align-items:flex-start;gap:10px}
+#booking .contact .note{margin:0;line-height:1.5}
+#cookie-panel[hidden],#cookie-revoke[hidden]{display:none!important}
+#cookie-panel{position:fixed;z-index:999999;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 24px));box-sizing:border-box;padding:20px 24px;background:#2e241e;color:#f7eddd;border:1px solid #b89660;border-radius:12px;box-shadow:0 8px 30px #10090488;max-height:60vh;overflow:auto;text-align:left;font:15px/1.45 Arial,sans-serif}
+#cookie-panel strong{font: bold 21px Georgia,serif;color:#ebcc92}
+#cookie-panel p{margin:7px 0 14px;font:inherit;color:inherit}
+#cookie-panel .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cookie-panel button{background:#e1bf85;color:#241b12;border:1px solid #e1bf85;border-radius:5px;font:600 15px Arial,sans-serif;min-height:44px;cursor:pointer;padding:6px}
+#cookie-panel button:hover{background:#f4d69f}
+#cookie-panel button:focus-visible{outline:2px solid white;outline-offset:3px}
+.privacy-links{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center;margin:16px auto 0}
+.privacy-links button,.privacy-links summary{color:#ebcc92;background:none;cursor:pointer;font:15px/1.5 Arial,sans-serif;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.footer .privacy-links details{background:transparent;border:none;margin:0;padding:0;max-width:100%}
+.footer .privacy-links details p{font:15px/1.5 Arial,sans-serif;margin:6px auto;max-width:460px}
+@media(max-width:550px){#cookie-panel{padding:15px;font-size:14px}#cookie-panel strong{font-size:19px}#cookie-panel .choices{gap:8px}#cookie-panel button{font-size:14px}.privacy-links{flex-direction:column;gap:2px}}
+#cookie-panel{z-index:9000}
+body:has(#cookie-panel:not([hidden])){padding-bottom:var(--cookie-space,300px)}
+body:has(#cookie-panel:not([hidden])) #gram-mini{bottom:var(--cookie-space,300px)!important}
+#booking{scroll-margin-top:80px}
+@media(max-width:550px){#cookie-panel{padding:12px 14px;font-size:14px;line-height:1.36}#cookie-panel p{margin:4px 0 10px}}
+.privacy-links a,#cookie-panel a{color:#efd096;text-decoration:underline;text-underline-offset:3px}
+.privacy-links a{font:15px/1.5 Arial,sans-serif;padding:7px 0}
+.privacy-links a[hidden],#cookie-panel [hidden]{display:none!important}
+#cookie-panel a:hover,.privacy-links a:hover{color:white}
+#cookie-panel p{margin-bottom:5px}
+#cookie-panel .doc-consent{margin:5px 0 14px}
+#cookie-panel #cookie-revoke{display:block;width:100%;margin-top:10px;background:transparent;color:#efd096}
